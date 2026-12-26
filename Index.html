@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caderno Bônus — 30 Mandalas Terapêuticas &amp; Pintura Antiestresse 60+</title>
+  <!-- Google Fonts com fallback serif/sans elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS — EDITORIAL CREME / BORDÔ / DOURADO
+       ========================================================= */
+    :root {
+      --bg-app: #211a18;
+      --bg-sidebar: #191210;
+      --sidebar-border: #3a2b25;
+      --sidebar-text: #f5eee1;
+      --sidebar-muted: #c2b0a0;
+
+      /* Paleta Editorial das Páginas */
+      --page-bg: #FCF9F2;
+      --primary: #6E1423;
+      --primary-soft: #F7EBEE;
+      --gold: #C49735;
+      --gold-light: #E2C275;
+      --gold-soft: #FBF4E4;
+      --text-main: #1E1916;
+      --text-muted: #5A4B42;
+      --surface: #F5EEE1;
+      --border-soft: #DFD1B8;
+      --shadow-page: 0 12px 35px rgba(0, 0, 0, 0.45);
+      --zoom: 0.72;
+      --stroke-w: 1.8;
+    }
+
+    /* Modo Econômico P&B */
+    body.theme-bw {
+      --page-bg: #FFFFFF;
+      --primary: #111111;
+      --primary-soft: #F3F3F3;
+      --gold: #444444;
+      --gold-light: #888888;
+      --gold-soft: #F7F7F7;
+      --text-main: #000000;
+      --text-muted: #444444;
+      --surface: #F4F4F4;
+      --border-soft: #BDBDBD;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Atkinson Hyperlegible', Verdana, system-ui, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* =========================================================
+       BARRA LATERAL FIXA (OCULTA NA IMPRESSÃO)
+       ========================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 320px;
+      min-width: 320px;
+      background: var(--bg-sidebar);
+      color: var(--sidebar-text);
+      border-right: 1px solid var(--sidebar-border);
+      padding: 18px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid var(--sidebar-border);
+      padding-bottom: 12px;
+    }
+
+    .sidebar-brand .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #C49735, #E2C275);
+      color: #191210;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-brand h1 {
+      font-size: 18px;
+      line-height: 1.25;
+      color: #FCF9F2;
+    }
+
+    .sidebar-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 16px;
+      color: #E2C275;
+    }
+
+    .stat-card span {
+      font-size: 10.5px;
+      color: var(--sidebar-muted);
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      transition: transform 0.12s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-print {
+      background: linear-gradient(135deg, #8d1f32, #6E1423);
+      color: #FCF9F2;
+      border: 1px solid #C49735;
+      padding: 12px;
+      font-size: 14px;
+      width: 100%;
+      box-shadow: 0 4px 14px rgba(110, 20, 35, 0.45);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #C49735, #E2C275);
+      color: #191210;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #f5eee1;
+      border: 1px solid #59433b;
+      padding: 6px 10px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .control-group label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #E2C275;
+      font-weight: 700;
+    }
+
+    .sidebar input[type="text"],
+    .sidebar input[type="number"],
+    .sidebar select {
+      width: 100%;
+      background: #2c211e;
+      color: #FCF9F2;
+      border: 1px solid #4e3932;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .sidebar input:focus,
+    .sidebar select:focus {
+      border-color: #C49735;
+    }
+
+    .row-inline {
+      display: flex;
+      gap: 6px;
+    }
+
+    .segmented-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .segmented-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+    }
+
+    .seg-btn {
+      background: #2c211e;
+      color: #d6c5b3;
+      border: 1px solid #4e3932;
+      border-radius: 7px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #C49735;
+      color: #191210;
+      border-color: #E2C275;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #f5eee1;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #C49735;
+      cursor: pointer;
+    }
+
+    .zoom-row input[type="range"] {
+      width: 100%;
+      accent-color: #C49735;
+    }
+
+    .status-toast {
+      font-size: 11.5px;
+      color: #a9e3b8;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    /* =========================================================
+       ÁREA DE PRÉ-VISUALIZAÇÃO A4
+       ========================================================= */
+    .workspace {
+      margin-left: 320px;
+      flex: 1;
+      padding: 28px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .pages-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      transform: scale(var(--zoom));
+      transform-origin: top center;
+      width: 210mm;
+    }
+
+    /* =========================================================
+       PÁGINA A4 VERTICAL EXATA (210mm × 297mm)
+       ========================================================= */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--page-bg);
+      color: var(--text-main);
+      box-shadow: var(--shadow-page);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 12mm 14mm 12mm 14mm;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* Margens espelhadas para encadernação em espiral */
+    body.mirror-margins .a4-page.is-odd {
+      padding-left: 19mm;
+      padding-right: 11mm;
+    }
+    body.mirror-margins .a4-page.is-even {
+      padding-left: 11mm;
+      padding-right: 19mm;
+    }
+
+    .a4-page.hidden-filter {
+      display: none !important;
+    }
+
+    /* Cabeçalho & Rodapé Editorial */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 2.8mm;
+      margin-bottom: 4mm;
+      flex-shrink: 0;
+    }
+
+    .page-header .meta-left {
+      font-size: 9.5pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .level-pill {
+      background: var(--primary);
+      color: #FCF9F2;
+      padding: 1.3mm 3.8mm;
+      border-radius: 99px;
+      font-size: 8.8pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    body.theme-bw .level-pill {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+      gap: 4mm;
+    }
+
+    .page-footer {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 2.5mm;
+      margin-top: 3mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      gap: 4mm;
+    }
+
+    .page-num {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--surface);
+      padding: 1mm 3.5mm;
+      border-radius: 99px;
+      border: 1px solid var(--gold-light);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       1. CAPA EDITORIAL BÔNUS
+       ========================================================= */
+    .cover-page {
+      padding: 10mm;
+    }
+
+    .cover-frame {
+      width: 100%;
+      height: 100%;
+      border: 3px solid var(--gold);
+      outline: 1.5px solid var(--primary);
+      outline-offset: -5mm;
+      padding: 14mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background: var(--page-bg);
+    }
+
+    .cover-ribbon {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      color: #1E1916;
+      font-weight: 700;
+      font-size: 11pt;
+      letter-spacing: 0.14em;
+      padding: 2.4mm 10mm;
+      border-radius: 2mm;
+      text-transform: uppercase;
+    }
+
+    body.theme-bw .cover-ribbon {
+      background: #EFEFEF;
+      border: 1.5px solid #111111;
+      color: #111111;
+    }
+
+    .cover-title {
+      font-size: 40pt;
+      line-height: 1.08;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .cover-subtitle {
+      font-size: 15pt;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 3mm;
+    }
+
+    .cover-hero {
+      width: 112mm;
+      height: 112mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.theme-bw .cover-hero .hero-fill {
+      fill: #FFFFFF !important;
+    }
+    body.theme-bw .cover-hero .hero-soft {
+      fill: #F3F3F3 !important;
+    }
+    body.theme-bw .cover-hero .hero-stroke {
+      stroke: #111111 !important;
+    }
+
+    .cover-badge-30 {
+      background: var(--primary);
+      color: #E2C275;
+      border: 2.5px solid var(--gold);
+      border-radius: 99px;
+      padding: 3.2mm 11mm;
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    body.theme-bw .cover-badge-30 {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .cover-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3mm;
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 3mm;
+      padding: 4mm;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .cover-footer-bar {
+      width: 100%;
+      background: var(--primary);
+      color: #FCF9F2;
+      padding: 3mm;
+      border-radius: 2mm;
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    body.theme-bw .cover-footer-bar {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    /* =========================================================
+       2. GUIA PRÁTICO & PALETAS
+       ========================================================= */
+    .info-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 4mm;
+      padding: 5.5mm 6.5mm;
+    }
+
+    .info-card.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+      margin-top: 3mm;
+    }
+
+    .palette-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 3mm;
+      padding: 3.5mm;
+      text-align: center;
+    }
+
+    .id-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 3mm;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 4mm;
+    }
+
+    .id-line span.line {
+      flex: 1;
+      border-bottom: 1.5px solid var(--text-muted);
+      height: 6mm;
+    }
+
+    /* =========================================================
+       3. PÁGINA INDIVIDUAL DE MANDALA (FUNDO BRANCO PURO)
+       ========================================================= */
+    .mandala-title-block {
+      text-align: center;
+      padding: 1mm 4mm 0;
+    }
+
+    .mandala-title-block .m-num {
+      font-size: 10.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .mandala-title-block h2 {
+      font-size: 25pt;
+      color: var(--primary);
+      line-height: 1.15;
+      margin-top: 1mm;
+    }
+
+    .mandala-canvas-box {
+      flex: 1;
+      background: #FFFFFF !important;
+      border: 1.5px dashed var(--border-soft);
+      border-radius: 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4mm;
+      min-height: 0;
+    }
+
+    .mandala-canvas-box svg {
+      width: 166mm;
+      height: 166mm;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    .mandala-quote {
+      text-align: center;
+      font-style: italic;
+      font-size: 11.5pt;
+      color: var(--text-muted);
+      background: var(--surface);
+      padding: 2.5mm 5mm;
+      border-radius: 99px;
+      border: 1px solid var(--border-soft);
+      align-self: center;
+    }
+
+    .mandala-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6mm;
+      font-size: 10.5pt;
+      color: var(--text-main);
+      padding: 0 2mm;
+    }
+
+    .mandala-meta-row .field {
+      display: flex;
+      align-items: flex-end;
+      gap: 2mm;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .mandala-meta-row .u-line {
+      border-bottom: 1.4px solid var(--text-muted);
+      display: inline-block;
+      height: 4.5mm;
+    }
+
+    /* =========================================================
+       4. DIÁRIO DE CONCLUSÃO (30 MANDALAS)
+       ========================================================= */
+    .diary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.8mm;
+      flex: 1;
+      align-content: start;
+    }
+
+    .diary-item {
+      background: #FFFFFF;
+      border: 1.3px solid var(--border-soft);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 2.5mm;
+      padding: 2.6mm 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.6mm;
+    }
+
+    .diary-top {
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .diary-check {
+      width: 5.2mm;
+      height: 5.2mm;
+      border: 1.6px solid var(--primary);
+      border-radius: 1.2mm;
+      flex-shrink: 0;
+    }
+
+    .diary-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .diary-date {
+      font-size: 8pt;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       PRINT STYLES — A4 PORTRAIT RIGOROSO
+       ========================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body, .app-shell, .workspace, .pages-container {
+        display: block !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        zoom: 1 !important;
+        background: #FFFFFF !important;
+      }
+
+      .sidebar {
+        display: none !important;
+      }
+
+      .a4-page {
+        width: 210mm !important;
+        height: 296mm !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .a4-page:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .a4-page.hidden-filter {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+      }
+      .workspace {
+        margin-left: 0;
+        padding: 14px 6px;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA LATERAL FIXA (OCULTA NA IMPRESSÃO) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="badge">Caderno Bônus • A4</span>
+        <h1>30 Mandalas Terapêuticas 60+</h1>
+        <p style="font-size:11.5px; color:var(--sidebar-muted); margin-top:3px;">
+          Pintura antiestresse com traços amplos e nítidos para imprimir
+        </p>
+      </div>
+
+      <div class="sidebar-stats">
+        <div class="stat-card">
+          <strong>30</strong>
+          <span>Mandalas</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statPages">33</strong>
+          <span>Páginas A4</span>
+        </div>
+      </div>
+
+      <button class="btn btn-print" onclick="window.print()">
+        🖨️ Imprimir / Salvar PDF (A4)
+      </button>
+
+      <div class="control-group">
+        <label>Personalização da Capa &amp; Rodapé</label>
+        <input type="text" id="inputTitle" value="Mandalas Terapêuticas" placeholder="Título da Capa" />
+        <input type="text" id="inputSubtitle" value="Pintura Antiestresse &amp; Relaxamento 60+" placeholder="Subtítulo" />
+        <input type="text" id="inputBrand" value="Edição Bônus • Envelhecimento Saudável" placeholder="Marca no Rodapé" />
+      </div>
+
+      <div class="control-group">
+        <label>Semente (Seed Determinística)</label>
+        <div class="row-inline">
+          <input type="number" id="inputSeed" value="6030" />
+          <button class="btn btn-gold" id="btnNewSeed">🎲 Nova Coleção</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Modo de Impressão</label>
+        <div class="segmented-2">
+          <button type="button" class="seg-btn active" id="btnThemeColor">Colorido Editorial</button>
+          <button type="button" class="seg-btn" id="btnThemeBW">Econômico P&amp;B</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Espessura do Traço da Mandala</label>
+        <div class="segmented-3">
+          <button type="button" class="seg-btn" data-stroke="1.3">Fino 1.3px</button>
+          <button type="button" class="seg-btn active" data-stroke="1.8">Padrão 1.8px</button>
+          <button type="button" class="seg-btn" data-stroke="2.5">Grosso 2.5px</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Encadernação Espiral</label>
+        <label class="toggle-row">
+          <span>Margens Espelhadas (Frente/Verso)</span>
+          <input type="checkbox" id="chkMirror" />
+        </label>
+      </div>
+
+      <div class="control-group">
+        <label>Filtro por Nível</label>
+        <select id="selectLevel">
+          <option value="all">Todas (30 mandalas + Capa/Guia/Diário)</option>
+          <option value="n1">Nível 1 — Traços Amplos (#01–#10)</option>
+          <option value="n2">Nível 2 — Flores &amp; Geometria (#11–#20)</option>
+          <option value="n3">Nível 3 — Detalhes Meditativos (#21–#30)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Ir para Mandala (#01–#30)</label>
+        <div class="row-inline">
+          <select id="selectJump"></select>
+          <button class="btn btn-outline" id="btnJump">Ir</button>
+        </div>
+      </div>
+
+      <div class="control-group zoom-row">
+        <label>Zoom da Pré-visualização: <span id="zoomLabel">72%</span></label>
+        <input type="range" id="inputZoom" min="45" max="110" value="72" />
+      </div>
+
+      <div class="status-toast" id="statusToast">Coleção Seed #6030 pronta para imprimir.</div>
+    </aside>
+
+    <!-- PRÉ-VISUALIZAÇÃO A4 -->
+    <main class="workspace">
+      <div class="pages-container" id="pagesContainer"></div>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PRNG DETERMINÍSTICO (Mulberry32)
+       ========================================================================= */
+    function createPRNG(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function randInt(rng, min, max) {
+      return Math.floor(rng() * (max - min + 1)) + min;
+    }
+
+    function pick(rng, arr) {
+      return arr[Math.floor(rng() * arr.length)];
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    /* =========================================================================
+       2. BANCO DE 30 TÍTULOS EVOCATIVOS & FRASES INSPIRADORAS
+       ========================================================================= */
+    const MANDALA_CATALOG = [
+      // Nível 1 — Traços Amplos & Relaxantes (#01 a #10)
+      { title: 'Flor do Amanhecer', phrase: 'Inspire devagar pelo nariz e solte o ar suavemente antes de escolher a primeira cor.' },
+      { title: 'Brisa de Outono', phrase: 'Sugestão de paleta: amarelo-ocre, laranja suave e marrom-claro.' },
+      { title: 'Sol da Tarde', phrase: 'Pinte sem pressa — cada cor no seu tempo traz tranquilidade.' },
+      { title: 'Jardim de Lótus', phrase: 'Sugestão de paleta: rosa antigo, verde-folha e dourado.' },
+      { title: 'Estrela Serena', phrase: 'Deixe os ombros relaxados e apoie bem o antebraço na mesa.' },
+      { title: 'Ondas do Mar', phrase: 'Sugestão de paleta: azul-claro, turquesa e azul-marinho.' },
+      { title: 'Pétalas de Paz', phrase: 'Não existe cor certa ou errada: confie no que agradar aos seus olhos.' },
+      { title: 'Roda do Tempo', phrase: 'Apreciar o momento presente é o melhor descanso para a mente.' },
+      { title: 'Coração Tranquilo', phrase: 'Sugestão de paleta: bordô suave, bege-quente e dourado.' },
+      { title: 'Luz da Manhã', phrase: 'Pausa rápida: beba um gole de água e alongue as mãos.' },
+
+      // Nível 2 — Flores & Geometria Clássica (#11 a #20)
+      { title: 'Bosque Encantado', phrase: 'Sugestão de paleta: verde-musgo, verde-menta e marrom.' },
+      { title: 'Caminho de Flores', phrase: 'Respire fundo e pinte de dentro para fora, acompanhando as pétalas.' },
+      { title: 'Lua Dourada', phrase: 'Sugestão de paleta: azul-noite, amarelo-dourado e cinza-prata.' },
+      { title: 'Vitral Clássico', phrase: 'Alternar duas ou três cores cria um efeito muito harmonioso.' },
+      { title: 'Borboleta Serena', phrase: 'Pinte uma camada por vez e observe o desenho ganhar vida.' },
+      { title: 'Orvalho de Prata', phrase: 'Sugestão de paleta: azul-sereno, lilás suave e verde-água.' },
+      { title: 'Rosa dos Ventos', phrase: 'Cada traço colorido é um momento dedicado ao seu bem-estar.' },
+      { title: 'Chá da Tarde', phrase: 'Sugestão de paleta: terracota, creme, dourado e verde-chá.' },
+      { title: 'Jardim Secreto', phrase: 'Dica: gire a folha se quiser deixar a mão em posição mais confortável.' },
+      { title: 'Horizonte Calmo', phrase: 'O prazer está no caminho, não apenas no desenho pronto.' },
+
+      // Nível 3 — Detalhes Meditativos (#21 a #30)
+      { title: 'Catedral de Luz', phrase: 'Sugestão de paleta: bordô, dourado, azul-petróleo e ocre.' },
+      { title: 'Mosaico Real', phrase: 'Dica: faça uma pausa de 2 minutos se sentir cansaço nos dedos.' },
+      { title: 'Lago de Lírios', phrase: 'Sugestão de paleta: verde-água, lilás, rosa-claro e azul.' },
+      { title: 'Coroa Solar', phrase: 'Cores quentes (amarelo, coral, dourado) trazem sensação de alegria.' },
+      { title: 'Renda Antiga', phrase: 'Deixe algumas partes em branco para dar luz e respiro à sua mandala.' },
+      { title: 'Constelação de Paz', phrase: 'Sugestão de paleta: índigo, violeta, dourado e azul-celeste.' },
+      { title: 'Fonte da Harmonia', phrase: 'Ouça uma música instrumental suave enquanto colore.' },
+      { title: 'Espiral do Equilíbrio', phrase: 'Repare como a repetição das formas acalma os pensamentos.' },
+      { title: 'Sinfonia de Outono', phrase: 'Sugestão de paleta: vinho, mostarda, cobre e verde-oliva.' },
+      { title: 'Grande Flor da Vida', phrase: 'Parabéns por chegar à mandala #30! Assine a data e celebre.' }
+    ];
+
+    /* =========================================================================
+       3. GERADOR PROCEDURAL DE MANDALAS VETORIAIS (CAMADAS LIMPAS fill="white")
+       ========================================================================= */
+    function buildLayerSVG(type, symmetry, rIn, rOut, sw, extraOpts = {}) {
+      const cx = 200, cy = 200;
+      const step = (2 * Math.PI) / symmetry;
+      const half = step / 2;
+      const wScale = extraOpts.wScale || 0.78;
+      let out = '';
+
+      if (type === 'circle') {
+        out += `<circle cx="${cx}" cy="${cy}" r="${rOut.toFixed(1)}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}"/>`;
+      } else if (type === 'dotted_ring') {
+        const dotR = Math.max(3.5, Math.min(8.5, (rOut - rIn) * 0.34));
+        const rMid = (rIn + rOut) / 2;
+        out += `<circle cx="${cx}" cy="${cy}" r="${rOut.toFixed(1)}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}"/>`;
+        for (let i = 0; i < symmetry; i++) {
+          const ang = (i * 360) / symmetry;
+          out += `<circle cx="${cx}" cy="${(cy - rMid).toFixed(1)}" r="${dotR.toFixed(1)}" fill="#FFFFFF" stroke="#111111" stroke-width="${(sw * 0.9).toFixed(2)}" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+        }
+      } else if (type === 'lotus') {
+        const w = Math.sin(half) * rOut * wScale * 1.15;
+        const tipY = cy - rOut;
+        const baseY = cy - rIn;
+        const ctrlY1 = cy - rIn - (rOut - rIn) * 0.42;
+        const ctrlY2 = cy - rIn - (rOut - rIn) * 0.78;
+        const d = `M ${cx} ${baseY.toFixed(1)} ` +
+                  `C ${(cx - w).toFixed(1)} ${ctrlY1.toFixed(1)}, ${(cx - w * 0.55).toFixed(1)} ${ctrlY2.toFixed(1)}, ${cx} ${tipY.toFixed(1)} ` +
+                  `C ${(cx + w * 0.55).toFixed(1)} ${ctrlY2.toFixed(1)}, ${(cx + w).toFixed(1)} ${ctrlY1.toFixed(1)}, ${cx} ${baseY.toFixed(1)} Z`;
+        for (let i = 0; i < symmetry; i++) {
+          const ang = (i * 360) / symmetry + (extraOpts.offsetDeg || 0);
+          out += `<path d="${d}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}" stroke-linejoin="round" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+          if (extraOpts.innerPetal && rOut - rIn > 22) {
+            const wi = w * 0.52;
+            const dIn = `M ${cx} ${(baseY - 4).toFixed(1)} Q ${(cx - wi).toFixed(1)} ${((baseY + tipY) / 2).toFixed(1)} ${cx} ${(tipY + 9).toFixed(1)} Q ${(cx + wi).toFixed(1)} ${((baseY + tipY) / 2).toFixed(1)} ${cx} ${(baseY - 4).toFixed(1)} Z`;
+            out += `<path d="${dIn}" fill="#FFFFFF" stroke="#111111" stroke-width="${(sw * 0.8).toFixed(2)}" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+          }
+        }
+      } else if (type === 'drop') {
+        const w = Math.sin(half) * rOut * wScale * 0.88;
+        const baseY = cy - rIn;
+        const tipY = cy - rOut;
+        const d = `M ${cx} ${baseY.toFixed(1)} ` +
+                  `Q ${(cx - w * 1.15).toFixed(1)} ${(tipY + (rOut - rIn) * 0.25).toFixed(1)} ${cx} ${tipY.toFixed(1)} ` +
+                  `Q ${(cx + w * 1.15).toFixed(1)} ${(tipY + (rOut - rIn) * 0.25).toFixed(1)} ${cx} ${baseY.toFixed(1)} Z`;
+        for (let i = 0; i < symmetry; i++) {
+          const ang = (i * 360) / symmetry + (extraOpts.offsetDeg || 0);
+          out += `<path d="${d}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}" stroke-linejoin="round" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+          if (extraOpts.dotInside) {
+            const dotR = Math.max(2.6, Math.min(5.5, (rOut - rIn) * 0.16));
+            out += `<circle cx="${cx}" cy="${(cy - (rIn + rOut) * 0.52).toFixed(1)}" r="${dotR.toFixed(1)}" fill="#FFFFFF" stroke="#111111" stroke-width="${(sw * 0.8).toFixed(2)}" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+          }
+        }
+      } else if (type === 'arc_scallop') {
+        const w = Math.sin(half) * rOut * 1.02;
+        const baseY = cy - rIn;
+        const tipY = cy - rOut;
+        const d = `M ${(cx - w).toFixed(1)} ${baseY.toFixed(1)} ` +
+                  `Q ${cx} ${(tipY - (rOut - rIn) * 0.25).toFixed(1)} ${(cx + w).toFixed(1)} ${baseY.toFixed(1)} Z`;
+        for (let i = 0; i < symmetry; i++) {
+          const ang = (i * 360) / symmetry + (extraOpts.offsetDeg || 0);
+          out += `<path d="${d}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}" stroke-linejoin="round" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+          if (extraOpts.doubleArc) {
+            const d2 = `M ${(cx - w * 0.68).toFixed(1)} ${baseY.toFixed(1)} Q ${cx} ${(tipY + (rOut - rIn) * 0.18).toFixed(1)} ${(cx + w * 0.68).toFixed(1)} ${baseY.toFixed(1)} Z`;
+            out += `<path d="${d2}" fill="#FFFFFF" stroke="#111111" stroke-width="${(sw * 0.82).toFixed(2)}" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+          }
+        }
+      } else if (type === 'diamond') {
+        const w = Math.sin(half) * rOut * wScale * 0.88;
+        const midY = cy - (rIn + rOut) / 2;
+        const d = `M ${cx} ${(cy - rIn).toFixed(1)} L ${(cx - w).toFixed(1)} ${midY.toFixed(1)} L ${cx} ${(cy - rOut).toFixed(1)} L ${(cx + w).toFixed(1)} ${midY.toFixed(1)} Z`;
+        for (let i = 0; i < symmetry; i++) {
+          const ang = (i * 360) / symmetry + (extraOpts.offsetDeg || 0);
+          out += `<path d="${d}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}" stroke-linejoin="round" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+        }
+      } else if (type === 'star') {
+        let pts = '';
+        for (let i = 0; i < symmetry * 2; i++) {
+          const r = i % 2 === 0 ? rOut : rIn;
+          const a = i * half - Math.PI / 2;
+          pts += `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)} `;
+        }
+        out += `<polygon points="${pts.trim()}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}" stroke-linejoin="round"/>`;
+      } else if (type === 'heart_ring') {
+        const h = rOut - rIn;
+        const w = Math.min(h * 0.68, Math.sin(half) * rOut * 0.92);
+        const yBot = cy - rIn;
+        const yTop = cy - rOut;
+        const d = `M ${cx} ${yBot.toFixed(1)} ` +
+                  `C ${(cx - w * 1.15).toFixed(1)} ${(yBot - h * 0.45).toFixed(1)}, ${(cx - w * 0.95).toFixed(1)} ${(yTop - h * 0.08).toFixed(1)}, ${cx} ${(yTop + h * 0.34).toFixed(1)} ` +
+                  `C ${(cx + w * 0.95).toFixed(1)} ${(yTop - h * 0.08).toFixed(1)}, ${(cx + w * 1.15).toFixed(1)} ${(yBot - h * 0.45).toFixed(1)}, ${cx} ${yBot.toFixed(1)} Z`;
+        for (let i = 0; i < symmetry; i++) {
+          const ang = (i * 360) / symmetry;
+          out += `<path d="${d}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}" stroke-linejoin="round" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+        }
+      } else if (type === 'radial_leaf') {
+        const w = Math.sin(half) * rOut * 0.7;
+        const baseY = cy - rIn;
+        const tipY = cy - rOut;
+        const midY = (baseY + tipY) / 2;
+        const d = `M ${cx} ${baseY.toFixed(1)} Q ${(cx - w).toFixed(1)} ${midY.toFixed(1)} ${cx} ${tipY.toFixed(1)} Q ${(cx + w).toFixed(1)} ${midY.toFixed(1)} ${cx} ${baseY.toFixed(1)} Z`;
+        for (let i = 0; i < symmetry; i++) {
+          const ang = (i * 360) / symmetry + (extraOpts.offsetDeg || 0);
+          out += `<path d="${d}" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+          out += `<line x1="${cx}" y1="${(baseY - 2).toFixed(1)}" x2="${cx}" y2="${(tipY + 4).toFixed(1)}" stroke="#111111" stroke-width="${(sw * 0.7).toFixed(2)}" transform="rotate(${ang.toFixed(2)} ${cx} ${cy})"/>`;
+        }
+      }
+      return out;
+    }
+
+    function generateMandalaSVG(rng, level, sw) {
+      const syms = level === 1 ? [6, 8] : level === 2 ? [8, 10, 12] : [12, 14, 16];
+      const baseSym = pick(rng, syms);
+      const numLayers = level === 1 ? randInt(rng, 4, 5) : level === 2 ? randInt(rng, 5, 6) : randInt(rng, 6, 7);
+
+      const minR = 24;
+      const maxR = 186;
+      const stepR = (maxR - minR) / numLayers;
+      const outerShapes = ['lotus', 'drop', 'arc_scallop', 'diamond', 'star', 'heart_ring', 'radial_leaf'];
+
+      let layersHTML = '';
+      // Desenha de fora para dentro (fill="white") garantindo sobreposição perfeita e limpa
+      for (let i = numLayers - 1; i >= 0; i--) {
+        const rIn = minR + i * stepR;
+        const rOut = minR + (i + 1) * stepR;
+        const sym = (i % 2 === 1 && baseSym >= 10 && rng() > 0.5) ? baseSym : baseSym;
+        const offsetDeg = (i % 2 === 1 && rng() > 0.45) ? 180 / sym : 0;
+
+        let shapeType = pick(rng, outerShapes);
+        if (i === numLayers - 1) {
+          shapeType = pick(rng, ['lotus', 'arc_scallop', 'star', 'drop']);
+        }
+        if (i === 1 && rng() < 0.35) shapeType = 'dotted_ring';
+        if (rng() < 0.22 && i > 0 && i < numLayers - 1) shapeType = 'dotted_ring';
+
+        layersHTML += buildLayerSVG(shapeType, sym, Math.max(12, rIn - 4), rOut, sw, {
+          offsetDeg,
+          innerPetal: level >= 2 && rng() > 0.35,
+          dotInside: level >= 2 && rng() > 0.4,
+          doubleArc: rng() > 0.4,
+          wScale: level === 1 ? 0.92 : 0.82
+        });
+      }
+
+      // Centro ornamental (flor / círculo concêntrico)
+      layersHTML += buildLayerSVG('lotus', Math.min(8, baseSym), 6, minR + 5, sw, { wScale: 0.9 });
+      layersHTML += `<circle cx="200" cy="200" r="14" fill="#FFFFFF" stroke="#111111" stroke-width="${sw}"/>`;
+      layersHTML += `<circle cx="200" cy="200" r="5.5" fill="#FFFFFF" stroke="#111111" stroke-width="${(sw * 0.85).toFixed(2)}"/>`;
+
+      return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Mandala para colorir">${layersHTML}</svg>`;
+    }
+
+    function generateHeroCoverMandalaSVG() {
+      const cx = 200, cy = 200;
+      let s = '';
+      s += `<circle cx="${cx}" cy="${cy}" r="188" class="hero-soft hero-stroke" fill="#FBF4E4" stroke="#C49735" stroke-width="2.5"/>`;
+      for (let i = 0; i < 12; i++) {
+        const a = i * 30;
+        s += `<path d="M 200 180 C 165 110, 175 45, 200 16 C 225 45, 235 110, 200 180 Z" class="hero-fill hero-stroke" fill="#FCF9F2" stroke="#6E1423" stroke-width="2" transform="rotate(${a} 200 200)"/>`;
+      }
+      for (let i = 0; i < 12; i++) {
+        const a = i * 30 + 15;
+        s += `<path d="M 200 185 Q 176 105 200 54 Q 224 105 200 185 Z" class="hero-soft hero-stroke" fill="#E2C275" fill-opacity="0.55" stroke="#C49735" stroke-width="1.8" transform="rotate(${a} 200 200)"/>`;
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = i * 45;
+        s += `<path d="M 200 190 Q 170 135 200 98 Q 230 135 200 190 Z" class="hero-fill hero-stroke" fill="#6E1423" fill-opacity="0.18" stroke="#6E1423" stroke-width="1.8" transform="rotate(${a} 200 200)"/>`;
+      }
+      s += `<circle cx="200" cy="200" r="46" class="hero-fill hero-stroke" fill="#FCF9F2" stroke="#C49735" stroke-width="2.5"/>`;
+      s += `<circle cx="200" cy="200" r="24" class="hero-soft hero-stroke" fill="#6E1423" fill-opacity="0.2" stroke="#6E1423" stroke-width="2"/>`;
+      s += `<circle cx="200" cy="200" r="8" class="hero-stroke" fill="#C49735" stroke="#6E1423" stroke-width="1.5"/>`;
+      return `<svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    }
+
+    function paletteCirclesSVG(colors) {
+      return `<svg viewBox="0 0 130 34" width="38mm" height="10mm" style="margin:2mm auto 1mm; display:block;">
+        ${colors.map((c, i) => `<circle cx="${17 + i * 32}" cy="17" r="13" fill="${c}" stroke="#1E1916" stroke-width="1.2"/>`).join('')}
+      </svg>`;
+    }
+
+    /* =========================================================================
+       4. ESTADO E RENDERIZAÇÃO COMPLETA DO CADERNO (33 PÁGINAS A4)
+       ========================================================================= */
+    const state = {
+      title: 'Mandalas Terapêuticas',
+      subtitle: 'Pintura Antiestresse & Relaxamento 60+',
+      brand: 'Edição Bônus • Envelhecimento Saudável',
+      seed: 6030,
+      strokeW: 1.8
+    };
+
+    function populateJumpSelect() {
+      const sel = document.getElementById('selectJump');
+      sel.innerHTML = MANDALA_CATALOG.map((m, idx) =>
+        `<option value="${idx + 1}">#${pad2(idx + 1)} — ${m.title}</option>`
+      ).join('');
+    }
+
+    function buildBonusBook() {
+      const container = document.getElementById('pagesContainer');
+      container.innerHTML = '';
+      const rng = createPRNG(state.seed);
+
+      /* ---- PÁGINA 1: CAPA EDITORIAL BÔNUS ---- */
+      const cover = document.createElement('section');
+      cover.className = 'a4-page cover-page';
+      cover.setAttribute('data-level', 'intro');
+      cover.innerHTML = `
+        <div class="cover-frame">
+          <div class="cover-ribbon">CADERNO BÔNUS • EDIÇÃO A4</div>
+          <div>
+            <h1 class="cover-title">${state.title}</h1>
+            <div class="cover-subtitle">${state.subtitle}</div>
+          </div>
+          <div class="cover-hero">${generateHeroCoverMandalaSVG()}</div>
+          <div class="cover-badge-30">+30 DESENHOS ÚNICOS EM TRAÇOS AMPLOS</div>
+          <div class="cover-features">
+            <div>✦ 3 Níveis Progressivos</div>
+            <div>✦ Fundo Branco Puro</div>
+            <div>✦ Diário de Conclusão</div>
+          </div>
+          <div class="cover-footer-bar">${state.brand.toUpperCase()}</div>
+        </div>
+      `;
+      container.appendChild(cover);
+
+      /* ---- PÁGINA 2: APRESENTAÇÃO & GUIA PRÁTICO ---- */
+      const guide = document.createElement('section');
+      guide.className = 'a4-page';
+      guide.setAttribute('data-level', 'intro');
+      guide.innerHTML = `
+        <div class="page-header">
+          <span class="meta-left">Apresentação &amp; Guia Prático</span>
+          <span class="level-pill">Bem-Estar 60+</span>
+        </div>
+        <div class="page-body" style="justify-content:flex-start; gap:5mm;">
+          <div class="info-card">
+            <h2 class="font-serif" style="color:var(--primary); font-size:21pt; margin-bottom:2.5mm;">Pintar para Desacelerar a Mente</h2>
+            <p style="font-size:12.5pt; line-height:1.55;">
+              Este caderno bônus foi criado especialmente como um espaço de <strong>lazer criativo, relaxamento e bem-estar</strong> para pessoas 60+.
+              As 30 mandalas possuem <strong>traços pretos nítidos em fundo branco puro</strong>, facilitando a visualização e tornando cada momento de pintura leve e prazeroso.
+            </p>
+            <p style="font-size:10.5pt; color:var(--text-muted); margin-top:2.5mm; font-style:italic;">
+              Material lúdico e relaxante de uso recreativo; não substitui acompanhamento médico ou terapêutico.
+            </p>
+          </div>
+
+          <div class="info-card gold">
+            <h3 class="font-serif" style="color:var(--primary); font-size:17pt; margin-bottom:2.5mm;">Dicas Ergonômicas para Pintar sem Cansaço</h3>
+            <ul style="font-size:12pt; line-height:1.68; padding-left:6mm;">
+              <li><strong>Iluminação natural ou clara:</strong> Sente-se próximo a uma janela ou use uma luminária voltada para a folha, evitando sombras.</li>
+              <li><strong>Pausas de 15 minutos:</strong> Aproveite no seu ritmo. Pintar um pouco por dia é mais gostoso e evita desconforto nos ombros e dedos.</li>
+              <li><strong>Materiais confortáveis:</strong> Prefira <strong>lápis de cor macios (formato sextavado ou triangular)</strong>, giz de cera de ponta fina ou canetinhas de ponta média.</li>
+              <li><strong>Gire a folha à vontade:</strong> Em vez de torcer o punho, vire o caderno para manter sempre a mão apoiada de forma natural.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-serif" style="color:var(--primary); font-size:17pt;">Paletas que Trazem Calma</h3>
+            <p style="font-size:11.5pt; color:var(--text-muted);">Sem ideia de quais cores combinar? Experimente uma das 3 harmonias abaixo:</p>
+            <div class="palette-grid">
+              <div class="palette-box">
+                <strong style="color:var(--primary); font-size:12pt;">Sereno</strong>
+                ${paletteCirclesSVG(['#5B8FB9', '#8CC0DE', '#A89F91', '#E2C275'])}
+                <span style="font-size:9.5pt; color:var(--text-muted);">Azul, celeste, areia e dourado</span>
+              </div>
+              <div class="palette-box">
+                <strong style="color:var(--primary); font-size:12pt;">Solar</strong>
+                ${paletteCirclesSVG(['#C49735', '#E6A15C', '#8E1D30', '#F2DFB6'])}
+                <span style="font-size:9.5pt; color:var(--text-muted);">Dourado, âmbar, bordô e creme</span>
+              </div>
+              <div class="palette-box">
+                <strong style="color:var(--primary); font-size:12pt;">Jardim</strong>
+                ${paletteCirclesSVG(['#3E7C59', '#88B499', '#D18290', '#F2D06B'])}
+                <span style="font-size:9.5pt; color:var(--text-muted);">Verde, sálvia, rosa e amarelo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card" style="margin-top:auto;">
+            <div class="id-line" style="margin-top:0;">Pertence a: <span class="line"></span></div>
+            <div class="id-line">Início em: <span class="line" style="max-width:55mm;"></span></div>
+          </div>
+        </div>
+        <div class="page-footer">
+          <span class="brand-foot">${state.brand}</span>
+          <span>Caderno Bônus • 30 Mandalas</span>
+          <span class="page-num">Pág. 2</span>
+        </div>
+      `;
+      container.appendChild(guide);
+
+      /* ---- PÁGINAS 3 A 32: 30 MANDALAS INDIVIDUAIS ---- */
+      MANDALA_CATALOG.forEach((item, idx) => {
+        const num = idx + 1;
+        const level = num <= 10 ? 1 : num <= 20 ? 2 : 3;
+        const levelTag = level === 1 ? 'n1' : level === 2 ? 'n2' : 'n3';
+        const levelLabel =
+          level === 1 ? 'Nível 1 • Traços Amplos' :
+          level === 2 ? 'Nível 2 • Geometria Clássica' :
+                        'Nível 3 • Detalhes Meditativos';
+
+        const page = document.createElement('section');
+        page.className = 'a4-page';
+        page.id = `mandala-page-${num}`;
+        page.setAttribute('data-level', levelTag);
+        page.innerHTML = `
+          <div class="page-header">
+            <span class="meta-left">Mandalas Terapêuticas 60+</span>
+            <span class="level-pill">${levelLabel}</span>
+          </div>
+          <div class="page-body">
+            <div class="mandala-title-block">
+              <div class="m-num">MANDALA #${pad2(num)} DE 30</div>
+              <h2>${item.title}</h2>
+            </div>
+
+            <div class="mandala-canvas-box">
+              ${generateMandalaSVG(rng, level, state.strokeW)}
+            </div>
+
+            <div class="mandala-quote">“${item.phrase}”</div>
+
+            <div class="mandala-meta-row">
+              <div class="field">Data: <span class="u-line" style="width:32mm;"></span></div>
+              <div class="field" style="flex:1;">Cores usadas: <span class="u-line" style="flex:1;"></span></div>
+            </div>
+          </div>
+          <div class="page-footer">
+            <span class="brand-foot">${state.brand}</span>
+            <span>Seed #${state.seed} • #${pad2(num)}</span>
+            <span class="page-num">Pág. ${num + 2}</span>
+          </div>
+        `;
+        container.appendChild(page);
+      });
+
+      /* ---- PÁGINA 33: DIÁRIO DE CONCLUSÃO ---- */
+      const diary = document.createElement('section');
+      diary.className = 'a4-page';
+      diary.setAttribute('data-level', 'intro');
+      const itemsHTML = MANDALA_CATALOG.map((m, idx) => `
+        <div class="diary-item">
+          <div class="diary-top">
+            <span class="diary-check"></span>
+            <span class="diary-title">#${pad2(idx + 1)} ${m.title}</span>
+          </div>
+          <div class="diary-date">Data: ____/____ &nbsp;•&nbsp; Nota: _____</div>
+        </div>
+      `).join('');
+
+      diary.innerHTML = `
+        <div class="page-header">
+          <span class="meta-left">Registro de Bem-Estar</span>
+          <span class="level-pill">Diário Final</span>
+        </div>
+        <div class="page-body" style="justify-content:flex-start;">
+          <div style="text-align:center;">
+            <h2 class="font-serif" style="color:var(--primary); font-size:22pt;">Minhas 30 Mandalas</h2>
+            <p style="font-size:11.5pt; color:var(--text-muted); margin-top:1mm;">
+              Marque um (✓) em cada mandala concluída e anote a data ou como se sentiu ao terminar.
+            </p>
+          </div>
+          <div class="diary-grid">${itemsHTML}</div>
+        </div>
+        <div class="page-footer">
+          <span class="brand-foot">${state.brand}</span>
+          <span>Parabéns por cuidar de você!</span>
+          <span class="page-num">Pág. 33</span>
+        </div>
+      `;
+      container.appendChild(diary);
+
+      applyPaginationAndFilter();
+    }
+
+    function applyPaginationAndFilter() {
+      const pages = Array.from(document.querySelectorAll('.a4-page'));
+      const filter = document.getElementById('selectLevel').value;
+      let visible = 0;
+
+      pages.forEach((p, idx) => {
+        const pageNum = idx + 1;
+        p.classList.toggle('is-odd', pageNum % 2 === 1);
+        p.classList.toggle('is-even', pageNum % 2 === 0);
+
+        const brandEl = p.querySelector('.brand-foot');
+        if (brandEl) brandEl.textContent = state.brand;
+
+        const lvl = p.getAttribute('data-level');
+        const show = filter === 'all' || lvl === filter;
+        p.classList.toggle('hidden-filter', !show);
+        if (show) visible++;
+      });
+
+      document.getElementById('statPages').textContent = pages.length;
+      document.getElementById('statusToast').textContent =
+        `Coleção Seed #${state.seed} • ${visible} de ${pages.length} páginas visíveis.`;
+    }
+
+    /* =========================================================================
+       5. EVENTOS DA BARRA LATERAL
+       ========================================================================= */
+    document.getElementById('btnNewSeed').addEventListener('click', () => {
+      state.seed = Math.floor(Math.random() * 90000) + 1000;
+      document.getElementById('inputSeed').value = state.seed;
+      buildBonusBook();
+    });
+
+    document.getElementById('inputSeed').addEventListener('change', () => {
+      state.seed = parseInt(document.getElementById('inputSeed').value, 10) || 6030;
+      buildBonusBook();
+    });
+
+    ['inputTitle', 'inputSubtitle', 'inputBrand'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.title = document.getElementById('inputTitle').value;
+        state.subtitle = document.getElementById('inputSubtitle').value;
+        state.brand = document.getElementById('inputBrand').value;
+        buildBonusBook();
+      });
+    });
+
+    document.getElementById('btnThemeColor').addEventListener('click', (e) => {
+      document.body.classList.remove('theme-bw');
+      e.target.classList.add('active');
+      document.getElementById('btnThemeBW').classList.remove('active');
+    });
+
+    document.getElementById('btnThemeBW').addEventListener('click', (e) => {
+      document.body.classList.add('theme-bw');
+      e.target.classList.add('active');
+      document.getElementById('btnThemeColor').classList.remove('active');
+    });
+
+    document.querySelectorAll('[data-stroke]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-stroke]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.strokeW = parseFloat(btn.getAttribute('data-stroke'));
+        buildBonusBook();
+      });
+    });
+
+    document.getElementById('chkMirror').addEventListener('change', (e) => {
+      document.body.classList.toggle('mirror-margins', e.target.checked);
+    });
+
+    document.getElementById('selectLevel').addEventListener('change', applyPaginationAndFilter);
+
+    document.getElementById('btnJump').addEventListener('click', () => {
+      const n = document.getElementById('selectJump').value;
+      document.getElementById('selectLevel').value = 'all';
+      applyPaginationAndFilter();
+      const target = document.getElementById(`mandala-page-${n}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('inputZoom').addEventListener('input', (e) => {
+      const z = e.target.value;
+      document.getElementById('zoomLabel').textContent = `${z}%`;
+      document.documentElement.style.setProperty('--zoom', (z / 100).toFixed(2));
+    });
+
+    window.addEventListener('load', () => {
+      populateJumpSelect();
+      buildBonusBook();
+    });
+  </script>
+</body>
+</html>
